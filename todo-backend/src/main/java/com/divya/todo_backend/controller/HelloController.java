@@ -1,0 +1,26 @@
+package com.divya.todo_backend.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api")
+public class HelloController {
+
+    @GetMapping("/hello")
+    public String sayHello() {
+        return "Hello from Spring Boot!";
+    }
+
+    @GetMapping("/message")
+    public Message getMessage() {
+        return new Message(
+                "Todo backend is running",
+                "success"
+        );
+    }
+}
+
+record Message(String message, String status) {
+}
